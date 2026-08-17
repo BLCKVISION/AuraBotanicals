@@ -1,0 +1,17 @@
+Guia de Paleta de Colores:
+
+Background general de la pagina: f2f2f2
+
+Verde claro: 749944
+
+Verde normal: 4d6334
+
+Verde SemiOscuro: 3e522a
+
+Verde Oscuro: 31401f
+
+Degradado de boton: degradado de 90 grados desde abajo desde el verde oscuro,  hasta  el 20% y arriba el verde semiOscuro.
+
+las letras de color verde o palabras serian el verde claro.
+
+fuente general de la pagina es: Urbanist regular y semibold, en la web no utilizo más pesos asi que cuando veas un peso ligero es regular y cuando veas un peso más ancho en la fuente es semibold asi ya sabes cual utilizar a menos que te diga lo contrario.
