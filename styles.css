@@ -29,6 +29,15 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+/* Hide scrollbar */
+::-webkit-scrollbar {
+    display: none;
+}
+html {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
 /* Preloader */
 .preloader {
     position: fixed;
@@ -495,29 +504,6 @@ body {
 }
 
 /* Removed concept__image-placeholder because it is overridden by the global placeholder class */
-
-@media (max-width: 768px) {
-    .concept-slide {
-        flex-direction: column;
-        text-align: center;
-        gap: 30px;
-        top: 60%;
-    }
-
-    .concept__desc {
-        max-width: 100%;
-    }
-
-    .concept__image-placeholder {
-        width: 100%;
-        max-height: 250px;
-        object-fit: contain;
-    }
-
-    .concepts__progress-container {
-        top: 80px;
-    }
-}
 
 /* Expand Image Section (Section 3) */
 .expand-section {
@@ -1215,4 +1201,407 @@ body {
     transform: translate(-50%, 60%);
     z-index: 1;
     pointer-events: none;
+}
+/* --- MOBILE RESPONSIVENESS (Phase 1) --- */
+
+/* 1. Global Hides (Protecting Desktop) */
+.nav__mobile-toggle {
+    display: none;
+}
+.mobile-menu {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    /* Navigation */
+    .header {
+        top: 15px;
+    }
+    .header.is-active {
+        z-index: 10001 !important;
+    }
+    .nav {
+        padding: 10px 20px;
+        justify-content: flex-end; /* Push toggle to right */
+    }
+    .nav__logo {
+        position: static;
+        transform: none;
+        margin-right: auto; /* Push logo to left */
+        left: auto;
+    }
+    .nav__left, .nav__right {
+        display: none; /* Hide desktop links */
+    }
+    
+    /* Toggle Button */
+    .nav__mobile-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        z-index: 10002; /* Above the overlay */
+        padding: 5px;
+        position: fixed;
+        top: 25px;
+        right: 25px;
+    }
+    .nav__mobile-toggle span {
+        width: 30px;
+        height: 2px;
+        background-color: #fff;
+        transition: all 0.3s ease;
+    }
+    .nav__mobile-toggle.is-active span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+    .nav__mobile-toggle.is-active span:nth-child(2) {
+        opacity: 0;
+    }
+    .nav__mobile-toggle.is-active span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    /* Mobile Menu Overlay */
+    .mobile-menu {
+        display: flex;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(49, 64, 31, 0.5); /* Glassmorphism var(--color-green-dark) */
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        z-index: 10000;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+        transform: translateY(-100%);
+        transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+        pointer-events: none;
+    }
+    .mobile-menu.is-active {
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+    .mobile-menu__link {
+        color: #fff;
+        font-size: 2.5rem;
+        text-decoration: none;
+        font-weight: 300;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.4s ease;
+        text-align: center;
+        width: 100%;
+    }
+    .mobile-menu.is-active .mobile-menu__link {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    /* Hero */
+    .hero {
+        background: url('img/HeroMobile.webp') center/cover no-repeat;
+        height: 110vh;
+        min-height: 110vh;
+        border-bottom-left-radius: 40px;
+        border-bottom-right-radius: 40px;
+        align-items: flex-end;
+        justify-content: center;
+        padding-bottom: 15vh; /* Un poco más arriba del fondo */
+    }
+    .hero__content {
+        padding-top: 0;
+        text-align: center;
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    .hero__title {
+        font-size: 3.5rem;
+        margin-bottom: 2vh !important; /* Pequeño espacio extra del título */
+    }
+    .hero__content .btn-primary {
+        margin: 2vh auto 0 !important; /* Empuja el botón un poco hacia abajo (~3%) */
+    }
+    .hero__watermark {
+        font-size: 30vw;
+        bottom: 25%;
+    }
+    .hero__footer {
+        width: 100%;
+        padding: 0 15px;
+        bottom: 20px;
+    }
+    .hero__footer-text {
+        font-size: 1rem;
+    }
+    
+    /* Expand Image Section (Section 3) */
+    .expand__content {
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        text-align: center;
+        bottom: 60px; /* Separado un poco más del borde inferior */
+        gap: 20px;
+    }
+    .expand__left {
+        width: 100%;
+        text-align: center;
+        display: flex;
+        justify-content: center;
+    }
+    .expand__title {
+        text-align: center;
+        font-size: 2.45rem; /* Aumentado ligeramente */
+        letter-spacing: -0.5px; /* Para ayudar a que quepa en una línea */
+    }
+    .expand__title br {
+        display: block; 
+    }
+    .expand__right {
+        width: 100%;
+        align-items: center;
+        text-align: center;
+        gap: 20px;
+    }
+    .expand__desc {
+        display: none !important; /* Eliminar descripción en mobile */
+    }
+    
+    /* Conceptos / Features */
+    .features-section {
+        padding: 60px 0;
+    }
+    .features__container {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        padding: 0 20px;
+    }
+    .features__left, .features__right-box {
+        position: static !important;
+        width: 100% !important;
+        transform: none !important;
+    }
+    .features__image {
+        position: static;
+        width: 100vw;
+        height: 50vh;
+        transform: none;
+        margin-left: -20px; /* Quitar padding */
+    }
+    .features__image img {
+        border-radius: 0;
+    }
+    .features__title {
+        font-size: 2.8rem;
+        text-align: center;
+        width: 100%;
+    }
+    .feature-box {
+        align-items: center;
+        text-align: left;
+    }
+
+    /* Productos */
+    .products-wrapper {
+        height: auto;
+        padding: 40px 15px;
+        border-radius: 30px;
+    }
+    .products-title {
+        font-size: 2.5rem !important; /* Reducido para mobile */
+        margin-bottom: 50px; /* Aumentado padding/margin en el bottom como se pidió */
+    }
+    .products-grid {
+        display: flex;
+        flex-direction: column; /* Apilados uno debajo del otro */
+        gap: 40px; /* Espacio entre cada producto */
+        width: 100%;
+    }
+    .product-card {
+        width: 100%; /* Ocupa el ancho completo */
+        height: auto;
+        min-height: 50vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        padding: 40px 20px;
+        text-align: center;
+    }
+    .product-tag {
+        margin-bottom: 10px;
+    }
+    .product-title {
+        font-size: 2.2rem;
+        margin-bottom: 20px;
+    }
+    .product-placeholder {
+        position: static !important; /* Corregir el bug que hacía que flotara por encima de todo */
+        transform: none !important;
+        height: 35vh; /* Limitar altura de la botella */
+        width: 100%;
+        object-fit: contain;
+        margin-bottom: 30px;
+    }
+    .product-btn {
+        margin-top: auto;
+    }
+
+    /* CTA Section (Section 8) */
+    .cta__container {
+        align-items: center !important; /* Volver al centro */
+        padding-bottom: 0 !important; 
+    }
+    .cta__content {
+        flex-direction: column;
+        justify-content: center !important;
+        align-items: center !important;
+        padding-top: 0 !important; 
+        padding-bottom: 55vh !important; /* Totalmente arriba como antes */
+    }
+    .cta__title {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    .cta__desc {
+        display: none !important; /* Ocultar descripción */
+    }
+    .cta__right {
+        align-items: center !important;
+    }
+
+    /* Footer */
+    .footer {
+        height: auto;
+        min-height: auto;
+        padding: 120px 20px 40px;
+        margin-top: -100px; /* Abarca más para ocultar el fondo blanco */
+    }
+    .footer__container {
+        flex-direction: column;
+        gap: 40px;
+        position: relative;
+        z-index: 2;
+    }
+    .footer__top {
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+    }
+    .footer__left {
+        align-items: center;
+        text-align: center;
+    }
+    .footer__links {
+        flex-direction: column;
+        gap: 0;
+        width: 100%;
+    }
+    .footer__column {
+        width: 100%;
+        gap: 0;
+    }
+    .footer__link {
+        width: 100%;
+        padding-top: 15px;
+    }
+    .footer__watermark {
+        bottom: -15%; /* Aún más abajo, súper cortado en el borde */
+        font-size: 25vw; /* Que se vea bien Aura */
+    }
+}
+
+/* -----------------------------
+   MOBILE FIXES FOR CONCEPTS 
+----------------------------- */
+@media (max-width: 768px) {
+    /* 1. Barra de carga más pegada arriba */
+    .concepts__progress-container {
+        top: 30px !important;
+    }
+
+    /* 2. Reducir tamaño de la imagen en Slide 1 un 10% */
+    .slide-1 .concept__image-placeholder {
+        transform: scale(0.9);
+    }
+
+    /* 3. Aumentar tamaño de Slide 2 y 3, y bajar el título en todos los slides para que no quede "encima" */
+    .slide-2 .concept__image-placeholder,
+    .slide-3 .concept__image-placeholder {
+        transform: scale(1.15); /* Hacerlas un poco más grandes */
+    }
+
+    .concept__left {
+        top: 82vh !important; /* Bajamos más el título (de 75 a 82vh) para dejarle espacio a las fotos más grandes */
+        width: 100% !important;
+        max-width: 100% !important;
+        text-align: center !important;
+    }
+    .concept__title {
+        text-align: center !important;
+        width: 100%;
+    }
+
+    /* 4. Ocultar descripciones y etiquetas para que quede limpio */
+    .concept__tag,
+    .concept__right {
+        display: none !important;
+    }
+
+    /* Asegurar que las imágenes tengan el tamaño original de mobile (sin las cosas gigantes que puse antes) */
+    .concept__image-placeholder {
+        max-height: 45vh; /* Un límite sensato para que no exploten en altura */
+        object-fit: contain;
+    }
+
+    /* -----------------------------
+       MOBILE FIXES FOR CATEGORIES (Section 5)
+    ----------------------------- */
+    .categories-section {
+        display: block !important;
+        position: relative !important;
+        height: 100vh !important; /* Abarca 100% de la pantalla */
+        width: 100vw !important;
+        padding: 15px !important;
+        overflow: hidden !important;
+    }
+    .category {
+        position: absolute !important;
+        top: 15px !important;
+        left: 15px !important;
+        width: calc(100% - 30px) !important;
+        height: calc(100% - 30px) !important;
+        border-radius: 30px !important; /* Esquinas redonditas */
+        transform: translateY(0) !important; /* Ignorar el GSAP inicial */
+        animation: mobileCategoryFade 12s infinite !important;
+    }
+    .category:nth-child(1) { animation-delay: 0s !important; }
+    .category:nth-child(2) { animation-delay: 4s !important; }
+    .category:nth-child(3) { animation-delay: 8s !important; }
+
+    @keyframes mobileCategoryFade {
+        0%, 25% { opacity: 1; z-index: 2; }
+        33%, 92% { opacity: 0; z-index: 1; }
+        100% { opacity: 1; z-index: 2; }
+    }
+
+    .category__overlay {
+        opacity: 1 !important; /* Siempre visible en mobile */
+        visibility: visible !important;
+        background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 100%) !important;
+        padding-bottom: 40px !important;
+        height: 40% !important;
+    }
+    .category__title, .category__desc {
+        transform: translateY(0) !important; /* Forzar el texto visible */
+    }
 }

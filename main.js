@@ -388,4 +388,27 @@ document.addEventListener("DOMContentLoaded", () => {
         ease: 'power3.out'
     });
 
+    // 14. Mobile Menu Toggle
+    const mobileToggle = document.querySelector('.nav__mobile-toggle');
+    const mobileMenu = document.querySelector('.mobile-menu');
+    const header = document.querySelector('.header');
+    const navLinks = document.querySelectorAll('.mobile-menu__link');
+    
+    if (mobileToggle && mobileMenu) {
+        mobileToggle.addEventListener('click', () => {
+            mobileToggle.classList.toggle('is-active');
+            mobileMenu.classList.toggle('is-active');
+            if(header) header.classList.toggle('is-active');
+        });
+
+        // Close menu when a link is clicked
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileToggle.classList.remove('is-active');
+                mobileMenu.classList.remove('is-active');
+                if(header) header.classList.remove('is-active');
+            });
+        });
+    }
+
 });
